@@ -15,8 +15,11 @@ const createProj = (projName) => {
 
 const deleteProj = (projName) => {
   const index = projArr.findIndex(proj => proj.projName === projName);
-  console.log(index);
   projArr.splice(index, 1);
+  console.log(projArr);
+}
+
+const getProjs = () => {
   console.log(projArr);
 }
 
@@ -31,4 +34,11 @@ const addTodo = (todo, projName) => {
   console.log(projArr);
 }
 
-export { createProj, deleteProj, getTodos, addTodo };
+const removeTodo = (title, projName) => {
+  const projIndex = projArr.findIndex(proj => proj.projName === projName);
+  const todoIndex = projArr[projIndex].todos.findIndex(todo => todo.title === title);
+  projArr[projIndex].todos.splice(todoIndex, 1);
+  console.log(projArr);
+}
+
+export { createProj, deleteProj, getProjs, getTodos, addTodo, removeTodo };
