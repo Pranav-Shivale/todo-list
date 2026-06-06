@@ -21,11 +21,13 @@ const deleteProj = (projName) => {
 
 const getProjs = () => {
   console.log(projArr);
+  return projArr;
 }
 
 const getTodos = (projName) => {
   const index = projArr.findIndex(proj => proj.projName === projName);
   console.log(projArr[index].todos);
+  return projArr[index].todos;
 }
 
 const addTodo = (todo, projName) => {
