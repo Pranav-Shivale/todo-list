@@ -1,7 +1,7 @@
 import "../stylesheets/styles.css";
-import { getProjs, createProj } from "./project.js";
+import { getProjs, createProj, deleteProj } from "./project.js";
 import { loadTodos } from "./mainContent.js";
-import { loadCurrProjNameHeading } from "./header.js";
+import { loadCurrProjNameHeading, loadProjectOptions } from "./header.js";
 
 const sidebar = document.querySelector(".sidebar");
 
@@ -31,16 +31,41 @@ const loadProjects = () => {
     const projNameLi = document.createElement("li");
     const projName = document.createElement("a");
     projName.textContent = proj.projName;
+
     projName.addEventListener("click", () => {
       loadCurrProjNameHeading(proj.projName);
       loadTodos(proj.projName);
     });
+
+    const removeProjBtn = removeProj(proj.projName);
+
     projNameLi.appendChild(projName);
+    projNameLi.appendChild(removeProjBtn);
     projNameList.appendChild(projNameLi);
   });
 
   projectsContainer.appendChild(projNameList);
   sidebar.appendChild(projectsContainer);
+}
+
+const removeProj = (projName) => {
+  const removeBtn = document.createElement("button");
+  removeBtn.textContent = "Delete";
+  removeBtn.addEventListener("click", () => {
+    deleteProj(projName);
+    loadProjects();
+    loadTodoAfterRemoveProj();
+    loadProjectOptions();
+  });
+  return removeBtn;
+}
+
+const loadTodoAfterRemoveProj = () => {
+  const projArr = getProjs();
+  loadTodos(projArr[0].projName); 
+  // The first element of projArr 
+  // will never get deleted so load
+  // its todos after removing a project
 }
 
 export { createDefaultProject, loadProjects };  
