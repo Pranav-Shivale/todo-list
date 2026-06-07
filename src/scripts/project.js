@@ -1,3 +1,5 @@
+import { removeProjTodos } from "./todo.js";
+
 let projArr = [];
 
 class Project {
@@ -14,8 +16,10 @@ const createProj = (projName) => {
 };
 
 const deleteProj = (projName) => {
+  if(projArr.length < 2) return;
   const index = projArr.findIndex(proj => proj.projName === projName);
   projArr.splice(index, 1);
+  removeProjTodos(projName);
   console.log(projArr);
 }
 
@@ -43,4 +47,4 @@ const removeTodo = (title, projName) => {
   console.log(projArr);
 }
 
-export { createProj, deleteProj, getProjs, getTodos, addTodo, removeTodo };
+export { createProj, deleteProj, getProjs, getTodos, addTodo, removeTodo }; 
