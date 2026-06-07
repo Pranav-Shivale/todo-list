@@ -1,4 +1,5 @@
 import { getTodos } from "./project.js";
+import { deleteTodo } from "./todo.js";
 import { loadCurrProjNameHeading } from "./header.js";
 
 const mainContent = document.querySelector(".main-content");
@@ -24,9 +25,21 @@ const loadTodos = (projName) => {
     notes.textContent = todo.notes;
     check.textContent = todo.check;
 
-    todoContainer.append(title, description, dueDate, priority, notes, check);
+    const removeTodoBtn = removeTodo(title, projName);
+
+    todoContainer.append(title, description, dueDate, priority, notes, check, removeTodoBtn);
     mainContent.append(todoContainer);
   });
+}
+
+const removeTodo = (title, projName) => {
+  const removeBtn = document.createElement("button");
+  removeBtn.textContent = "Delete";
+  removeBtn.addEventListener("click", () => {
+    deleteTodo(title, projName);
+    loadTodos(projName);
+  });
+  return removeBtn;
 }
 
 export { loadTodos };
