@@ -28,12 +28,20 @@ const updateTodo = (title, propName, propValue) => {
   console.log(todoArr);
 } 
  
-const deleteTodo = (title) => {
+const deleteTodo = (title, projName) => {
   const index = todoArr.findIndex(todo => todo.title === title);
-  const projName = todoArr[index].projName;
   todoArr.splice(index, 1);
   removeTodo(title, projName);
   console.log(todoArr);
 }
 
-export { createTodo, updateTodo, deleteTodo };
+const removeProjTodos = (projName) => {
+  for(let i = todoArr.length - 1; i >= 0; i--) {
+    if(todoArr[i].projName === projName) {
+      todoArr.splice(i, 1);
+    }
+  }
+  console.log("Todo arr delete: " ,todoArr);
+}
+
+export { createTodo, updateTodo, deleteTodo, removeProjTodos };
