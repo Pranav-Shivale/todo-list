@@ -1,6 +1,7 @@
 import { getTodos } from "./project.js";
 import { checkTodo, deleteTodo } from "./todo.js";
 import { loadCurrProjNameHeading } from "./header.js";
+import "../stylesheets/mainContent.css";
 
 const mainContent = document.querySelector(".main-content");
 
@@ -14,9 +15,13 @@ const loadTodos = (projName) => {
 
     const title = document.createElement("h2");
     const dueDate = document.createElement("p");
+    const description = document.createElement("p");
+    const notes = document.createElement("p");
     
     title.textContent = todo.title;
     dueDate.textContent = "Due date: " + todo.dueDate;
+    description.textContent = "Description: " + todo.description;
+    notes.textContent = "Notes: " + todo.notes;
 
     const completeTodoBtn = completeTodo(todo);
     const removeTodoBtn = removeTodo(todo.title, projName);
@@ -24,7 +29,7 @@ const loadTodos = (projName) => {
     completeTodoStyle(todo, todoContainer);
     priorityTodoStyle(todo, todoContainer);
 
-    todoContainer.append(title, dueDate, completeTodoBtn, removeTodoBtn);
+    todoContainer.append(title, dueDate, description, notes, completeTodoBtn, removeTodoBtn);
     mainContent.append(todoContainer);
   });
 }
