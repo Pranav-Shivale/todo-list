@@ -2,9 +2,12 @@ import { createProj, getProjs } from "./project.js";
 import { createTodo } from "./todo.js";
 import { loadProjects } from "./sidebar.js";
 import { loadTodos } from "./mainContent.js";
+import "../stylesheets/header.css";
+import "../stylesheets/form.css";
 
 const header = document.querySelector(".container header");
 const heading = document.createElement("h1");
+const buttonContainer = document.createElement("div");
 
 const loadCurrProjNameHeading = (projName) => {
   heading.textContent = projName;
@@ -14,7 +17,8 @@ const loadCurrProjNameHeading = (projName) => {
 const createNewBtn = (btnText) => {
   const button = document.createElement("button");
   button.textContent = btnText;
-  header.appendChild(button);
+  buttonContainer.appendChild(button);
+  header.appendChild(buttonContainer);
   return button;
 }
 
@@ -24,6 +28,7 @@ const newProjectForm = () => {
   const projName = document.querySelector("#new-proj-name");
   const createBtn = document.querySelector(".new-proj-dialog form .create-btn");
   const cancelBtn = document.querySelector(".new-proj-dialog form .cancel-btn");
+
   const newProjectBtn = createNewBtn("New Project");
 
   newProjectBtn.addEventListener("click", () => {
@@ -52,7 +57,9 @@ const newTodoForm = () => {
   const todoForm = document.querySelector(".new-todo-dialog form");
   const createBtn = document.querySelector(".new-todo-dialog form .create-btn");
   const cancelBtn = document.querySelector(".new-todo-dialog form .cancel-btn");
+
   const newTodoBtn = createNewBtn("New Todo");
+
   const title = document.querySelector("#title");
   const description = document.querySelector("#description");
   const dueDate = document.querySelector("#due-date");
