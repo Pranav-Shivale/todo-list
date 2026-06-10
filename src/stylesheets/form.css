@@ -1,0 +1,44 @@
+.new-proj-dialog,
+.new-todo-dialog {
+  border: none;
+  background: #e4e2dd;
+  border-radius: 20px;
+  box-shadow: 2px 2px #000000;
+}
+
+.new-proj-dialog::backdrop,
+.new-todo-dialog::backdrop {
+  backdrop-filter: blur(1px);
+}
+
+.new-proj-dialog form,
+.new-todo-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 18px;
+}
+
+.new-todo-input ,
+.new-todo-input {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.new-proj-dialog form input,
+.new-todo-input input,
+.new-todo-input select {
+  width: 300px;
+  height: 25px;
+  border: 1px solid black;
+  background: #FFFFFF;
+}
+
+.new-todo-btns button,
+.new-proj-btns button {
+  border: 1px black solid;
+  border-radius: 10px;
+  padding: 4px 8px;
+  box-shadow: 1px 1px #000000;
+}

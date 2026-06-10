@@ -1,0 +1,23 @@
+header {
+  background: #FFFFFF;
+  box-shadow: 0px 5px 4px -4px #000000;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header div {
+  display: flex;
+  gap: 10px;
+}
+
+header div button {
+  background: #00b4d8;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-weight: bold;
+  font-size: 18px;
+}

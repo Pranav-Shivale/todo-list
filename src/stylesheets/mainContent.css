@@ -1,0 +1,52 @@
+.main-content {
+  background: #E2E8F0;
+  padding: 20px 40px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.main-content div {
+  padding: 10px;
+  border-radius: 20px;
+  box-shadow: 4px 4px 8px -2px #000000;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.main-content div button {
+  align-self: center;
+  border: 1px black solid;
+  border-radius: 10px;
+  padding: 4px 8px;
+  box-shadow: 1px 1px #000000;
+  background: none;
+  width: 180px;
+}
+
+.priority-low {
+  border-left: 20px solid #7CB518;
+}
+
+.priority-medium {
+  border-left: 20px solid #F3DE2C;
+}
+
+.priority-high {
+  border-left: 20px solid #E71D36;
+}
+
+.complete-todo,
+.complete-todo button {
+  background: #F0F0F0;
+  color: #7c7c7c;
+  text-decoration: line-through black 0.5px;
+}
+
+.incomplete-todo {
+  background: white;
+}
