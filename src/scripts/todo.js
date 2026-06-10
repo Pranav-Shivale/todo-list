@@ -21,11 +21,10 @@ const createTodo = (title, description, dueDate, priority, notes, check, projNam
   addTodo(currTodo, projName);
 }
 
-const updateTodo = (title, propName, propValue) => {
+const checkTodo = (title, projName) => {
   const index = todoArr.findIndex(todo => todo.title === title);
   const currTodo = todoArr[index];
-  currTodo[propName] = propValue;
-  console.log(todoArr);
+  currTodo["check"] === false ? currTodo["check"] = true : currTodo["check"] = false;
 } 
  
 const deleteTodo = (title, projName) => {
@@ -44,4 +43,4 @@ const removeProjTodos = (projName) => {
   console.log("Todo arr delete: " ,todoArr);
 }
 
-export { createTodo, updateTodo, deleteTodo, removeProjTodos };
+export { createTodo, checkTodo, deleteTodo, removeProjTodos };
