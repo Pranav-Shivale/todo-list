@@ -2,6 +2,7 @@ import "../stylesheets/styles.css";
 import { getProjs, createProj, deleteProj } from "./project.js";
 import { loadTodos } from "./mainContent.js";
 import { loadCurrProjNameHeading, loadProjectOptions } from "./header.js";
+import "../stylesheets/sidebar.css";
 
 const sidebar = document.querySelector(".sidebar");
 
@@ -11,8 +12,10 @@ const emptySidebar = () => {
 
 const loadHeading = () => {
   const heading = document.createElement("h1");
+  const divider = document.createElement("hr");
   heading.textContent = "Projects";
   sidebar.appendChild(heading);
+  sidebar.appendChild(divider);
 }
 
 const createDefaultProject = () => {
